@@ -1,8 +1,37 @@
 
 
 
+import { useForm } from 'react-hook-form';
+import { useState } from 'react';
+
+interface formData {
+    name: string;
+    description: string;
+    price: number;
+    image: string;
+}
+
+
 const CreatePage = () => {
- 
+  const { register, handleSubmit, formState: { errors } } = useForm<formData>();
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedFileName, setSelectedFileName] = useState('');
+
+  const handleImageChange = (e: any) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedFileName(file.name);
+    }
+  };
+
+  const onSubmit = async (_data: any) => {
+    setIsLoading(true);
+    try {
+      // Add your form submission logic here
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <>
@@ -18,7 +47,7 @@ const CreatePage = () => {
               <label htmlFor="name" className="form-label">Nombre</label>
               <input
                 type="text"
-                className={`form-control ${errors.name ? 'is-invalid' : ''}`}
+                
                 id="name"
                 {...register('name', {
                   required: 'El nombre es requerido',
@@ -28,16 +57,15 @@ const CreatePage = () => {
                   }
                 })}
               />
-              {errors.name && (
-                <div className="invalid-feedback">{errors.name.message}</div>
-              )}
+              {errors.name && (<div className="invalid-feedback">{errors.name.message}</div>)}
+              
             </div>
 
             <div className="mb-3">
               <label htmlFor="image" className="form-label">Imagen</label>
               <input
                 type="file"
-                className={`form-control ${errors.image ? 'is-invalid' : ''}`}
+               
                 id="image"
                 accept="image/*"
                 {...register('image', {
@@ -56,7 +84,7 @@ const CreatePage = () => {
             <div className="mb-3">
               <label htmlFor="description" className="form-label">Descripción</label>
               <textarea
-                className={`form-control ${errors.description ? 'is-invalid' : ''}`}
+                
                 id="description"
                 rows={4}
                 {...register('description', {
@@ -67,16 +95,14 @@ const CreatePage = () => {
                   }
                 })}
               />
-              {errors.description && (
-                <div className="invalid-feedback">{errors.description.message}</div>
-              )}
+             
             </div>
 
             <div className="mb-3">
               <label htmlFor="price" className="form-label">Precio</label>
               <input
                 type="number"
-                className={`form-control ${errors.price ? 'is-invalid' : ''}`}
+              
                 id="price"
                 min="0"
                 step="0.01"
@@ -89,9 +115,7 @@ const CreatePage = () => {
                   valueAsNumber: false
                 })}
               />
-              {errors.price && (
-                <div className="invalid-feedback">{errors.price.message}</div>
-              )}
+              
             </div>
 
             <div className="d-grid gap-2">
@@ -100,13 +124,11 @@ const CreatePage = () => {
                 className="btn btn-dark py-3"
                 disabled={isLoading}
               >
-                {isLoading ? 'Creando...' : 'Crear Guitarra'}
+                Crear Guitarra
               </button>
-              
               <button
                 type="button"
-                className="btn btn-outline-dark py-3"
-                onClick={() => navigate('/')}
+                className="btn btn-secondary py-3"
               >
                 Cancelar
               </button>
@@ -121,3 +143,7 @@ const CreatePage = () => {
 };
 
 export { CreatePage };
+    function register(arg0: string, arg1: { required: string; min: { value: number; message: string; }; valueAsNumber: boolean; }): import("react/jsx-runtime").JSX.IntrinsicAttributes & import("react").ClassAttributes<HTMLInputElement> & import("react").InputHTMLAttributes<HTMLInputElement> {
+        throw new Error("Function not implemented.");
+    }
+
