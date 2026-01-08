@@ -5,6 +5,7 @@ import { Model } from 'mongoose';
 import { Guitar } from './entities/guitar.entity';
 
 import { db } from 'src/data/db';
+import { CreateGuitarDto } from './dto/create-guitar.dto';
 
 @Injectable()
 export class GuitarsService {
@@ -28,5 +29,8 @@ export class GuitarsService {
         };
       }),
     );
+  }
+  create(CreateGuitarDto: CreateGuitarDto) {
+    return this.guitarModel.create(CreateGuitarDto);
   }
 }

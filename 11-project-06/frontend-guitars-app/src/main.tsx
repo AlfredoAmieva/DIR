@@ -12,6 +12,7 @@ import { getGuitars, getGuitarsById } from './api/actions';
 import { Footer, Header } from './components';
 
 import './index.css';
+import { CreatePage } from './pages/create/create.page';
 
 
 /* const router = createBrowserRouter([
@@ -28,6 +29,7 @@ import './index.css';
     HydrateFallback: () => <div>Cargando...</div>
   }
 
+   
 ]); */
 
 export const Layout = () => (
@@ -48,6 +50,10 @@ const router = createBrowserRouter([
         element: <HomePage />,
         loader: async () => getGuitars(),
         HydrateFallback: () => <div>Cargando...</div>
+      },
+      {
+        path: '/new',
+        element: <CreatePage />,
       },
       {
         path: '/:id',

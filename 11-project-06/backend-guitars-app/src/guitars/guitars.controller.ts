@@ -1,6 +1,7 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 
 import { GuitarsService } from './guitars.service';
+import { CreateGuitarDto } from './dto/create-guitar.dto';
 
 @Controller('guitars')
 export class GuitarsController {
@@ -21,4 +22,9 @@ export class GuitarsController {
   async findOne(@Param('id') id: string) {
     return await this.guitarsService.findOne(id);
   }
+  
+  @Post()
+  async create(@Body() createGuitarDto: CreateGuitarDto) {
+    return await this.guitarsService.create(createGuitarDto);
+  }    
 }
